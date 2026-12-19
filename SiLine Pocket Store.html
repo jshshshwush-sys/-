@@ -68,7 +68,7 @@ function sendOrder(){const entries=Object.entries(cart);if(!entries.length){msg(
 const lines=entries.map(([id,q])=>{const p=find(id);return `• ${p.name} × ${q} — ${money(p.price*q)}${p.period?' (за месяц)':''}`}).join('\n');
 const total=entries.reduce((s,[id,q])=>s+find(id).price*q,0);
 const text=`ЗАЯВКА SiLine Pocket Store\n\nИмя: ${name}\nКонтакт: ${phone}\nЗаказ:\n${lines}\n\nИтого: ${money(total)}\nПолучение: ${delivery}\n\nПрошу связаться со мной для подтверждения наличия и условий оплаты.`;
-const url='https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+bot)+'&text='+encodeURIComponent(text);
+const url='https://t.me/'+bot+'?text='+encodeURIComponent(text);
 const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg('Открываю Telegram…');
 }
 renderProducts();renderCart();

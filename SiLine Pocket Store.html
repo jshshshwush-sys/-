@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SiLine Pocket Store</title>
+<meta name="claude:search" content="Магазин SiLine Pocket: карманный роутер можно купить или арендовать по подписке. Вкладки «Купить» и «Арендовать», корзина, форма заявки. Готовый заказ открывается в Telegram. Тёмная тема.">
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#121a2a;--line:#26344c;--text:#f4f7ff;--muted:#a9b5ca;--blue:#6c9cff;--cyan:#59e0d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#182c4d 0,transparent 36%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:920px;margin:auto;padding:22px 16px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.5px;font-size:21px}.brand span{color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
+.hero{padding:42px 0 28px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(34px,7vw,58px);line-height:1.02;margin:12px 0}p{color:var(--muted);line-height:1.55}.hero p{max-width:600px;font-size:17px}
+.panel{background:linear-gradient(145deg,rgba(24,36,58,.96),rgba(15,22,36,.96));border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0003}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tab,button{border:0;border-radius:12px;padding:12px 16px;font-weight:750;cursor:pointer}.tab{background:#1b2940;color:var(--muted);flex:1}.tab.active,button.primary{background:linear-gradient(100deg,var(--blue),#7b78ff);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.product{background:#0d1422;border:1px solid var(--line);border-radius:16px;padding:16px}.product .symbol{font-size:30px}.product h3{margin:8px 0 4px}.price{font-size:23px;font-weight:850;margin:12px 0}.muted{color:var(--muted);font-size:13px}.product button{width:100%;margin-top:12px;background:#243754;color:white}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-row:last-child{border:0}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 10px;background:#243754;color:white}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:850;padding-top:16px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,select{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font:inherit}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}.check{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);margin:14px 0}.check input{width:auto;margin-top:3px}
+button.primary{width:100%;font-size:16px;padding:15px}.note{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none}.empty{color:var(--muted);padding:16px 0}
+a{color:var(--cyan)}footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:#243754;border:1px solid var(--blue);border-radius:14px;padding:14px 16px;font-weight:700;text-align:center;z-index:5;box-shadow:0 12px 30px #0006}
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.hero{padding-top:32px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">SiLine <span>POCKET</span></div><div class="pill">STORE · ЗАКАЗЫ В TELEGRAM</div></header>
+<section class="hero"><div class="eyebrow">Интернет с собой</div><h1>Твой карманный<br>интернет.</h1><p>Выбери устройство или аренду. Оформи заявку — готовый заказ откроется в Telegram, где ты сможешь отправить его продавцу.</p></section>
+<section class="panel">
+<div class="tabs"><button class="tab active" id="buyTab" onclick="setMode('buy')">Купить</button><button class="tab" id="rentTab" onclick="setMode('rent')">Арендовать</button></div>
+<div class="products" id="products"></div>
+</section>
+<section class="panel"><h2>Корзина</h2><div id="cart"><div class="empty">Пока ничего не добавлено.</div></div><div class="total"><span>Итого</span><span id="total">0 ₽</span></div></section>
+<section class="panel"><h2>Данные для заявки</h2><div class="formgrid">
+<div><label for="name">Имя</label><input id="name" maxlength="80" placeholder="Как к вам обращаться"></div>
+<div><label for="phone">Телефон или Telegram</label><input id="phone" maxlength="40" placeholder="+7 или @username"></div>
+<div class="wide"><label for="delivery">Получение</label><select id="delivery"><option>Обсудить с продавцом</option><option>Самовывоз</option><option>Доставка</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="consent"><span>Согласен(на) передать имя и контакт продавцу для обработки заявки.</span></label>
+<button class="primary" onclick="sendOrder()">Подготовить заказ в Telegram</button>
+<div class="note">Оплата на сайте не подключена. Не вводите данные банковской карты. После отправки заявки продавец свяжется с вами и согласует наличие, условия и оплату.</div>
+</section>
+<footer>SiLine Pocket · Демонстрационная версия магазина. Цены и наличие необходимо подтвердить у продавца.</footer>
+</main>
+<div class="toast hidden" id="toast"></div>
+<script>
+const bot='SiLinePocketOrdersBot';
+const catalog={
+ buy:[
+  {id:'device',icon:'📶',name:'SiLine Pocket — устройство',desc:'Покупка устройства. Комплектацию уточнит продавец.',price:2490},
+  {id:'kit',icon:'📦',name:'SiLine Pocket — комплект',desc:'Устройство и комплект поставки. Состав уточнит продавец.',price:2990}
+ ],
+ rent:[
+  {id:'start',icon:'🌱',name:'Аренда — Старт',desc:'Подписка на месяц. Условия уточняются.',price:390,period:'/мес.'},
+  {id:'lite',icon:'⚡',name:'Аренда — Лайт',desc:'Подписка на месяц. Условия уточняются.',price:490,period:'/мес.'},
+  {id:'standard',icon:'🚀',name:'Аренда — Стандарт',desc:'Подписка на месяц. Условия уточняются.',price:790,period:'/мес.'},
+  {id:'unlimited',icon:'♾️',name:'Аренда — Безлимит',desc:'Подписка на месяц. Условия уточняются.',price:1290,period:'/мес.'}
+]};
+let mode='buy',cart={},tt;
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+function msg(t){const e=document.getElementById('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hidden'),3200)}
+function setMode(m){mode=m;document.getElementById('buyTab').classList.toggle('active',m==='buy');document.getElementById('rentTab').classList.toggle('active',m==='rent');renderProducts()}
+function renderProducts(){document.getElementById('products').innerHTML=catalog[mode].map(p=>`<article class="product"><div class="symbol">${p.icon}</div><h3>${p.name}</h3><div class="muted">${p.desc}</div><div class="price">${money(p.price)} <small class="muted">${p.period||''}</small></div><button onclick="add('${p.id}')">Добавить в корзину</button></article>`).join('')}
+function find(id){return [...catalog.buy,...catalog.rent].find(p=>p.id===id)}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();msg('Добавлено в корзину ✅')}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){const entries=Object.entries(cart);document.getElementById('cart').innerHTML=entries.length?entries.map(([id,q])=>{let p=find(id);return `<div class="cart-row"><div><b>${p.name}</b><div class="muted">${money(p.price)} ${p.period||''}</div></div><div class="qty"><button onclick="change('${id}',-1)">−</button>${q}<button onclick="change('${id}',1)">+</button></div></div>`}).join(''):'<div class="empty">Пока ничего не добавлено.</div>';document.getElementById('total').textContent=money(entries.reduce((s,[id,q])=>s+find(id).price*q,0))}
+function sendOrder(){const entries=Object.entries(cart);if(!entries.length){msg('Сначала добавь товар в корзину.');return}const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),delivery=document.getElementById('delivery').value;if(!name||!phone){msg('Укажи имя и контакт для связи.');return}if(!document.getElementById('consent').checked){msg('Подтверди согласие на передачу контактных данных продавцу.');return}
+const lines=entries.map(([id,q])=>{const p=find(id);return `• ${p.name} × ${q} — ${money(p.price*q)}${p.period?' (за месяц)':''}`}).join('\n');
+const total=entries.reduce((s,[id,q])=>s+find(id).price*q,0);
+const text=`ЗАЯВКА SiLine Pocket Store\n\nИмя: ${name}\nКонтакт: ${phone}\nЗаказ:\n${lines}\n\nИтого: ${money(total)}\nПолучение: ${delivery}\n\nПрошу связаться со мной для подтверждения наличия и условий оплаты.`;
+const url='https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+bot)+'&text='+encodeURIComponent(text);
+const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();msg('Открываю Telegram…');
+}
+renderProducts();renderCart();
+</script></body></html>
